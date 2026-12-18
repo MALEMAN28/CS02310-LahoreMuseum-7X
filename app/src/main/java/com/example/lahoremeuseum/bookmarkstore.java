@@ -23,12 +23,10 @@ public class bookmarkstore {
         return new HashSet<>(prefs.getStringSet(KEY, new HashSet<>()));
     }
 
-    // Is this artifact bookmarked?
     public boolean isBookmarked(String id) {
         return getAll().contains(id);
     }
 
-    // Adds the id if it is not saved, removes it if it is
     public void toggle(String id) {
         Set<String> ids = getAll();
 

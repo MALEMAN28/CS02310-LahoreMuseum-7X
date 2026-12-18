@@ -4,11 +4,11 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FBF8F3"
-    android:fitsSystemWindows="true">
+    >
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:orientation="vertical"
         android:padding="16dp">
 
@@ -16,10 +16,9 @@
         <ImageView
             android:id="@+id/ivArtifact"
             android:layout_width="match_parent"
-            android:layout_height="220dp"
+            android:layout_height="400dp"
             android:background="#EFE7DD"
-            android:contentDescription="Artifact image"
-            android:scaleType="centerCrop" />
+            android:contentDescription="Artifact image" />
 
         <TextView
             android:id="@+id/tvTitle"
@@ -43,7 +42,7 @@
             android:layout_height="wrap_content"
             android:textSize="16sp" />
 
-        <!-- Four buttons: bookmark, map, edit, delete -->
+        <!-- two buttons: bookmark, map -->
         <Button
             android:id="@+id/btnBookmark"
             android:layout_width="match_parent"
@@ -58,7 +57,6 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="View on map" />
-
 
 
     </LinearLayout>

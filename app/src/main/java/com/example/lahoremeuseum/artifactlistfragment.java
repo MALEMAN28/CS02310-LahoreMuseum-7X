@@ -25,11 +25,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-// One fragment is used by all 3 tabs. The "mode" decides what it shows:
-// HOME = everything, SEARCH = filtered by text, BOOKMARKS = saved only
+
 public class artifactlistfragment extends Fragment {
 
-    // Views from the XML
     private EditText etSearch;
     private TextView tvEmpty;
     private RecyclerView rvArtifacts;
@@ -37,7 +35,7 @@ public class artifactlistfragment extends Fragment {
     private artifactadapter adapter;
     private bookmarkstore bookmarkStore;
     private FirebaseFirestore firestore;
-    private ListenerRegistration listener;   // the live connection to Firestore
+    private ListenerRegistration listener;
 
     // Every artifact downloaded from Firestore
     private final List<artifacts> allArtifacts = new ArrayList<>();
@@ -54,7 +52,6 @@ public class artifactlistfragment extends Fragment {
         return fragment;
     }
 
-    // STEP 1: inflate the XML
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater,
@@ -63,7 +60,6 @@ public class artifactlistfragment extends Fragment {
         return inflater.inflate(R.layout.fragment_artifacts, container, false);
     }
 
-    // STEP 2: find the views and set everything up
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);

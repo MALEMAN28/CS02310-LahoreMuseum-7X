@@ -40,7 +40,7 @@ public class loginactivity extends AppCompatActivity {
         auth = FirebaseAuth.getInstance();
         prefs = getSharedPreferences("settings", MODE_PRIVATE);
 
-        // Fill in the email saved last time (SharedPreferences, Lab 8)
+
         String savedEmail = prefs.getString("saved_email", "");
         etEmail.setText(savedEmail);
         cbRemember.setChecked(!savedEmail.isEmpty());
@@ -55,7 +55,7 @@ public class loginactivity extends AppCompatActivity {
         String email = etEmail.getText().toString().trim();
         String password = etPassword.getText().toString();
 
-        // Validation: show an error on the box and stop
+
         if (email.isEmpty()) {
             etEmail.setError("Email is required");
             return;
@@ -69,14 +69,14 @@ public class loginactivity extends AppCompatActivity {
             return;
         }
 
-        btnLogin.setEnabled(false);   // stops double taps while we wait
+        btnLogin.setEnabled(false);
 
         auth.signInWithEmailAndPassword(email, password)
                 .addOnSuccessListener(result -> {
                     saveEmailChoice(email);
 
                     Intent intent = new Intent(loginactivity.this, MainActivity.class);
-                    intent.putExtra("email", email);      // Lab 5: send data with putExtra
+                    intent.putExtra("email", email);
                     startActivity(intent);
                     finish();
                 })
@@ -87,7 +87,7 @@ public class loginactivity extends AppCompatActivity {
                 });
     }
 
-    // Saves or removes the email depending on the checkbox
+
     private void saveEmailChoice(String email) {
         SharedPreferences.Editor editor = prefs.edit();
 

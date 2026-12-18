@@ -2,21 +2,20 @@ package com.example.lahoremeuseum;
 
 import java.io.Serializable;
 
-// The MODEL: one object = one artifact.
-// "Serializable" lets us send it to another screen inside an Intent.
+
 public class artifacts implements Serializable {
 
-    private String id;           // the Firestore document name
+    private String id;
     private String title;
     private String era;
     private String description;
-    private String imageUrl;     // optional online image
-    private String createdBy;    // id of the user who added it
+    private String imageUrl;
+    private String createdBy;
 
     // Empty constructor: Firestore needs it to turn a document into an Artifact
     public artifacts() { }
 
-    // Constructor: creates an artifact with all its data
+
     public artifacts(String id, String title, String era, String description,
                     String imageUrl, String createdBy) {
         this.id = id;
@@ -27,7 +26,7 @@ public class artifacts implements Serializable {
         this.createdBy = createdBy;
     }
 
-    // Getters read a value, setters change a value
+
     public String getId() {
         return id;
     }

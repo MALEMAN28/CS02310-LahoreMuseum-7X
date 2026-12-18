@@ -10,7 +10,9 @@
         android:label="Lahore Museum"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.LahoreMuseum">
+        android:theme="@style/Theme.LahoreMuseum"
+        >
+
 
         <!-- The LAUNCHER screen: the first one that opens -->
         <activity
@@ -28,6 +30,7 @@
         <activity android:name=".MainActivity" android:exported="false" />
         <activity android:name=".detailactivity" android:exported="false" />
         <activity android:name=".settingsactivity" android:exported="false" />
+
 
     </application>
 

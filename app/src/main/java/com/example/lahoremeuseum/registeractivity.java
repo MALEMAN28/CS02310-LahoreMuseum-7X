@@ -46,7 +46,7 @@ public class registeractivity extends AppCompatActivity {
 
         btnRegister.setOnClickListener(v -> registerUser());
 
-        // Back to Login
+
         tvGoLogin.setOnClickListener(v -> finish());
     }
 
@@ -56,7 +56,7 @@ public class registeractivity extends AppCompatActivity {
         String password = etPassword.getText().toString();
         String confirm = etConfirm.getText().toString();
 
-        // Validation
+
         if (name.isEmpty()) {
             etName.setError("Name is required");
             return;
@@ -76,7 +76,7 @@ public class registeractivity extends AppCompatActivity {
 
         btnRegister.setEnabled(false);
 
-        // 1. Create the account in Firebase Authentication
+
         auth.createUserWithEmailAndPassword(email, password)
                 .addOnSuccessListener(result -> {
                     String uid = result.getUser().getUid();
@@ -89,7 +89,7 @@ public class registeractivity extends AppCompatActivity {
                 });
     }
 
-    // 2. Save the profile in Firestore: collection "users", document = user id
+
     private void saveProfile(String uid, String name, String email) {
         Map<String, Object> profile = new HashMap<>();
         profile.put("name", name);
@@ -100,11 +100,10 @@ public class registeractivity extends AppCompatActivity {
                 .addOnSuccessListener(unused -> {
                     Toast.makeText(this, "Account created", Toast.LENGTH_SHORT).show();
 
-                    // The new user is already logged in, so open the main screen
                     Intent intent = new Intent(registeractivity.this, MainActivity.class);
                     intent.putExtra("email", email);
                     startActivity(intent);
-                    finishAffinity();   // closes Register and Login together
+                    finishAffinity();
                 })
                 .addOnFailureListener(e -> {
                     Toast.makeText(this, "Profile not saved: " + e.getMessage(),

@@ -18,43 +18,37 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // STEP 1: inflate the XML
         setContentView(R.layout.activity_main);
 
-        // STEP 2: find the views
         bottomNav = findViewById(R.id.bottomNav);
         btnSettings = findViewById(R.id.btnSettings);
 
-        // Settings icon (top right): open the Settings screen
         btnSettings.setOnClickListener(v ->
                 startActivity(new Intent(MainActivity.this, settingsactivity.class)));
 
-        // Read the email sent by Login/Splash with putExtra.
 
         String email = getIntent().getStringExtra("email");
 
 
 
-        // Runs whenever the user taps a tab
         bottomNav.setOnItemSelectedListener(item -> {
-            int id = item.getItemId();   // which tab was tapped?
+            int id = item.getItemId();
 
             if (id == R.id.nav_home) {
-                showList("HOME");        // all artifacts
+                showList("HOME");
             } else if (id == R.id.nav_search) {
-                showList("SEARCH");      // artifacts with a search box
+                showList("SEARCH");
             } else {
-                showList("BOOKMARKS");   // only saved artifacts
+                showList("BOOKMARKS");
             }
 
-            return true;   // true = highlight the tapped tab
+            return true;
         });
 
-        // Start on the Home tab
+
         bottomNav.setSelectedItemId(R.id.nav_home);
     }
 
-    // Puts a list fragment inside the container box. "mode" says which tab it is
     private void showList(String mode) {
         getSupportFragmentManager()
                 .beginTransaction()

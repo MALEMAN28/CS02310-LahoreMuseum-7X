@@ -10,12 +10,10 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.List;
 
-// The ADAPTER connects a list of artifacts to the RecyclerView:
-// it builds one card per artifact and fills it with data.
+
 public class artifactadapter extends RecyclerView.Adapter<artifactadapter.ViewHolder> {
 
-    // A "callback": the adapter tells the fragment when a card is tapped,
-    // and the fragment decides what to do
+
     public interface OnItemClick {
         void onClick(artifacts artifact);
     }
@@ -31,7 +29,7 @@ public class artifactadapter extends RecyclerView.Adapter<artifactadapter.ViewHo
     // Replaces the list and redraws the screen
     public void setItems(List<artifacts> newItems) {
         items = newItems;
-        notifyDataSetChanged();   // without this line the screen never updates
+        notifyDataSetChanged();
     }
 
     // Called a few times: builds one EMPTY card from item_artifact.xml
@@ -56,7 +54,6 @@ public class artifactadapter extends RecyclerView.Adapter<artifactadapter.ViewHo
         holder.itemView.setOnClickListener(v -> listener.onClick(artifact));
     }
 
-    // How many cards in total?
     @Override
     public int getItemCount() {
         return items.size();

@@ -25,7 +25,7 @@ public class detailactivity extends AppCompatActivity {
     private Button btnBookmark;
     private Button btnMap;
 
-    private artifacts artifact;               // the artifact we are showing
+    private artifacts artifact;
     private bookmarkstore bookmarkStore;
     private FirebaseFirestore firestore;
     private ListenerRegistration listener;
@@ -34,10 +34,8 @@ public class detailactivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // STEP 1: inflate the XML
         setContentView(R.layout.activity_detail);
 
-        // STEP 2: find the views
         ivArtifact = findViewById(R.id.ivArtifact);
         tvTitle = findViewById(R.id.tvTitle);
         tvEra = findViewById(R.id.tvEra);
@@ -59,7 +57,7 @@ public class detailactivity extends AppCompatActivity {
 
         showArtifact();
 
-        // Button clicks
+
         btnBookmark.setOnClickListener(v -> toggleBookmark());
         btnMap.setOnClickListener(v -> openMap());
     }
@@ -115,11 +113,11 @@ public class detailactivity extends AppCompatActivity {
         String url = artifact.getImageUrl();
 
         if (url == null || url.isEmpty()) {
-            // No online image: show the local logo
+
             ivArtifact.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
             ivArtifact.setImageResource(R.drawable.baseline_museum_24);
         } else {
-            // Load the online image with Glide.
+
             // placeholder = shown while loading, error = shown if it fails
             ivArtifact.setScaleType(ImageView.ScaleType.CENTER_CROP);
             Glide.with(this)
@@ -132,7 +130,6 @@ public class detailactivity extends AppCompatActivity {
         updateBookmarkButton();
     }
 
-    // Saves or removes the bookmark
     private void toggleBookmark() {
         bookmarkStore.toggle(artifact.getId());
         updateBookmarkButton();
@@ -144,7 +141,6 @@ public class detailactivity extends AppCompatActivity {
         }
     }
 
-    // The button text changes with the bookmark state
     private void updateBookmarkButton() {
         if (bookmarkStore.isBookmarked(artifact.getId())) {
             btnBookmark.setText("Remove bookmark");
@@ -153,7 +149,6 @@ public class detailactivity extends AppCompatActivity {
         }
     }
 
-    // Opens the museum's location in a maps app (needs no API key)
     private void openMap() {
         Uri uri = Uri.parse("geo:0,0?q=" + Uri.encode("Lahore Museum, Lahore"));
 
